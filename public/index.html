@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jobs from company career pages, apply direct | getmeajobasap.com</title>
+  <meta name="description" content="A free job search that links you straight to the employer's own application page.">
+  <link rel="canonical" href="https://getmeajobasap.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jobs from company career pages | getmeajobasap.com">
+  <meta property="og:description" content="Free job search. Apply on the employer's own page.">
+  <meta property="og:url" content="https://getmeajobasap.com/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"getmeajobasap.com","url":"https://getmeajobasap.com/"}</script>
+  <link rel="stylesheet" href="style.css">
+  <!--ads--><!--/ads-->
+</head>
+<body>
+  <header>
+    <a class="brand" href="./">getmeajobasap.com</a>
+    <nav aria-label="Collections">
+      <a href="?remote=on">Remote</a>
+      <a href="?region=Europe">Europe</a>
+      <a href="?category=Engineering">Engineering</a>
+      <a href="?salary=150000">$150k+</a>
+      <a href="?days=7">New this week</a>
+      <a href="?saved=on">Saved</a>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Hop straight <em>to the job.</em></h1>
+        <p class="lede">Every listing opens on the employer's own application page. Free, with no account. <span id="updated"></span></p>
+        <p class="actions"><a class="btn solid" href="#filters">Browse jobs</a> <a class="btn" href="?days=7">New this week</a></p>
+      </div>
+      <!-- Three stepping stones joined by hops. -->
+      <div id="stats" hidden>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M17 78 Q22 36 50 52 Q58 8 83 26"/></svg>
+        <a class="stat" href="./"><strong id="s-total"></strong><span id="s-companies"></span></a>
+        <a class="stat" href="?days=7"><strong id="s-week"></strong><span>new this week</span></a>
+        <a class="stat" href="?remote=on"><strong id="s-remote"></strong><span>remote roles</span></a>
+      </div>
+    </div>
+    <ul id="cards" aria-label="Top categories"></ul>
+    <form id="filters" role="search">
+      <label class="wide">Title or company <input type="search" name="q" placeholder="e.g. product designer"></label>
+      <label>Category <select name="category"><option value="">Any</option></select></label>
+      <label>Region <select name="region"><option value="">Any</option></select></label>
+      <label>Minimum pay (USD) <select name="salary">
+        <option value="">Any</option><option value="50000">$50k</option><option value="100000">$100k</option>
+        <option value="150000">$150k</option><option value="200000">$200k</option></select></label>
+      <label>Posted <select name="days">
+        <option value="">Any time</option><option value="1">Past day</option><option value="7">Past week</option>
+        <option value="30">Past month</option></select></label>
+      <label class="check"><input type="checkbox" name="remote"> Remote only</label>
+      <label class="check"><input type="checkbox" name="saved"> Saved only</label>
+    </form>
+    <p id="count" aria-live="polite">Loading listings…</p>
+    <ul id="jobs" class="results"></ul>
+    <button id="more" type="button" hidden>Show more</button>
+  </main>
+  <footer>
+    <p>Saved jobs stay in this browser. <a href="privacy.html">Privacy policy</a>. Pay and region are read from each listing and may be missing or approximate, so confirm details with the employer.</p>
+    <nav aria-label="Job lists"><!--lists--><a href="jobs/remote/">Remote jobs</a> <a href="jobs/category-data/">Data jobs</a> <a href="jobs/category-design/">Design jobs</a> <a href="jobs/category-engineering/">Engineering jobs</a> <a href="jobs/category-finance-legal/">Finance &#38; Legal jobs</a> <a href="jobs/category-healthcare/">Healthcare jobs</a> <a href="jobs/category-marketing/">Marketing jobs</a> <a href="jobs/category-operations/">Operations jobs</a> <a href="jobs/category-people/">People jobs</a> <a href="jobs/category-product/">Product jobs</a> <a href="jobs/category-sales/">Sales jobs</a> <a href="jobs/category-support/">Support jobs</a> <a href="jobs/region-africa-middle-east/">Jobs in Africa &#38; Middle East</a> <a href="jobs/region-asia-pacific/">Jobs in Asia-Pacific</a> <a href="jobs/region-canada/">Jobs in Canada</a> <a href="jobs/region-europe/">Jobs in Europe</a> <a href="jobs/region-latin-america/">Jobs in Latin America</a> <a href="jobs/region-united-states/">Jobs in United States</a><!--/lists--></nav>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "greenhouse": ["affirm","airbnb","airtable","andurilindustries","anthropic","asana","betterment","block","braze","brex","calendly","carta","chime","circleci","cloudflare","cockroachlabs","coinbase","databricks","datadog","discord","doordashusa","dropbox","duolingo","elastic","epicgames","faire","figma","fivetran","flexport","gitlab","gusto","hubspotjobs","instacart","intercom","klaviyo","lattice","lyft","mercury","mongodb","newrelic","nextdoor","nuro","okta","onemedical","oscar","pagerduty","peloton","pinterest","reddit","riotgames","robinhood","roblox","samsara","scaleai","sofi","squarespace","stripe","sumologic","toast","togetherai","twilio","vercel","waymo","zocdoc","zscaler"],
+  "lever": ["binance","matchgroup","outreach","palantir","ro","spotify","veeva"],
+  "ashby": ["1password","airwallex","ashby","clickup","cohere","decagon","deel","docker","elevenlabs","harvey","hightouch","langchain","linear","mercor","modal","neon","notion","openai","perplexity","pinecone","posthog","railway","ramp","render","replit","sentry","sierra","supabase","vanta","watershed","zapier"]
+}

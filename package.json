@@ -1,0 +1,6 @@
+{
+  "name": "getmeajobasap",
+  "private": true,
+  "type": "module",
+  "scripts": { "fetch": "node fetch-jobs.mjs", "start": "node serve.mjs", "test": "node --test" }
+}

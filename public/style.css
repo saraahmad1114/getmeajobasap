@@ -49,3 +49,5 @@ h2 { font-size: 1.05rem; margin: 0; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 50rem) { .hero { grid-template-columns: 1fr; padding: 2rem 0; } #cards { grid-template-columns: repeat(2, 1fr); } }
 footer nav, main > nav { margin-top: 1rem; }
+.trust { max-width: 34rem; margin: 1.25rem 0; padding: .8rem 1rem; font-size: .9rem; color: var(--soft); background: var(--glass); border: 1px solid var(--line); }
+.trust strong { color: var(--accent); }

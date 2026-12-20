@@ -51,6 +51,7 @@ function collectionPage(site, c, all, updated) {
     title: c.title, description: `${c.title}: ${summary} Apply on the employer's own page.`, path: `/jobs/${c.slug}/`,
     body: `<h1>${esc(c.title)}</h1>
 <p>${esc(summary)} The newest ${Math.min(100, c.jobs.length)} are listed here. <a href="../../?${esc(c.query)}">Search and filter all of them</a>.</p>
+<p class="trust"><strong>Apply at the source.</strong> Apply takes you straight to the employer&#39;s official application page, on its own site or the hiring system it uses. We never ask you to pay or to send us your details. Real employers don&#39;t charge you to apply, so stop if anyone asks for money.</p>
 <ul class="results">
 ${rows}
 </ul>

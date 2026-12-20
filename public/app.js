@@ -99,18 +99,28 @@ document.addEventListener('click', e => {
 });
 addEventListener('popstate', fromUrl);
 
-try {
-  const res = await fetch('jobs.json');
+async function load(file) {
+  const res = await fetch(file);
   if (!res.ok) throw new Error(res.status);
   const data = await res.json();
   jobs = data.jobs;
   for (const [name, key] of [['category', 'category'], ['region', 'regions']]) {
     const options = [...new Set(jobs.flatMap(j => j[key]))].sort();
-    form.elements[name].append(...options.map(o => el('option', { value: o }, o)));
+    const select = form.elements[name];
+    select.replaceChildren(select.options[0], ...options.map(o => el('option', { value: o }, o)));
   }
   document.querySelector('#updated').textContent = `Listings updated ${data.updated.slice(0, 10)}.`;
+}
+
+try {
+  // A small file of the newest jobs gets something on screen while the full list downloads.
+  await load('latest.json');
+  fromUrl();
+  count.textContent = 'Showing the newest jobs while the full list loads…';
+  await load('jobs.json');
   summarise();
   fromUrl();
 } catch {
-  count.textContent = 'Could not load listings. Run "npm run fetch", then reload.';
+  if (jobs.length) count.textContent = 'Only the newest jobs could be loaded. Reload to try again.';
+  else count.textContent = 'Could not load listings. Run "npm run fetch", then reload.';
 }

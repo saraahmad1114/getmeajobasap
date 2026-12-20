@@ -7,15 +7,28 @@ const tasks = Object.entries(companies).flatMap(([ats, list]) => list.map(c => [
 const jobs = [];
 const failed = [];
 
+// Waits and retries when a feed says we are asking too fast.
+async function getJson(url) {
+  for (let attempt = 1; ; attempt++) {
+    const res = await fetch(url, { signal: AbortSignal.timeout(30000) });
+    if (res.ok) return res.json();
+    if (res.status !== 429 || attempt === 4) throw new Error(`HTTP ${res.status}`);
+    await new Promise(done => setTimeout(done, attempt * 5000));
+  }
+}
+
 async function worker() {
   for (let task; (task = tasks.pop());) {
     const [ats, company] = task;
     try {
-      const res = await fetch(SOURCES[ats].url(company), { signal: AbortSignal.timeout(30000) });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      for (const j of SOURCES[ats].parse(company, await res.json())) {
-        if (j.url?.startsWith('https://')) jobs.push(j);
+      const source = SOURCES[ats];
+      const found = [];
+      for (let offset = 0; offset !== null;) {
+        const data = await getJson(source.url(company, offset));
+        found.push(...source.parse(company, data));
+        offset = source.next?.(data) ?? null;
       }
+      for (const j of found) if (j.url?.startsWith('https://')) jobs.push(j);
     } catch (e) {
       failed.push(`${ats}/${company}: ${e.message}`);
     }
@@ -28,7 +41,10 @@ if (failed.length) console.warn('Skipped:\n  ' + failed.join('\n  '));
 if (!jobs.length) throw new Error('No jobs fetched; public/jobs.json left unchanged.');
 
 jobs.sort((a, b) => (b.posted ?? '').localeCompare(a.posted ?? ''));
-await writeFile(new URL('public/jobs.json', import.meta.url),
-  JSON.stringify({ updated: new Date().toISOString(), jobs }));
+const updated = new Date().toISOString();
+// The page shows latest.json first, then swaps in the full list.
+for (const [file, list] of [['latest', jobs.slice(0, 1000)], ['jobs', jobs]]) {
+  await writeFile(new URL(`public/${file}.json`, import.meta.url), JSON.stringify({ updated, jobs: list }));
+}
 console.log(`${jobs.length} jobs from ${new Set(jobs.map(j => j.company)).size} companies`);
 console.log(`${await buildPages(jobs, new Date().toISOString().slice(0, 10))} pages in the sitemap`);

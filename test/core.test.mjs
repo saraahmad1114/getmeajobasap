@@ -54,3 +54,16 @@ test('search pages escape feed text and only add ads with a real publisher id', 
   assert.equal(adTag(''), '');
   assert.match(adTag('ca-pub-123'), /client=ca-pub-123/);
 });
+
+test('paged and extra feeds', () => {
+  const data = { offset: 0, totalFound: 150, content: [{ id: '9', name: 'Driver', releasedDate: '2026-12-01T00:00:00Z',
+    company: { name: 'Acme' }, location: { fullLocation: 'Berlin, , Germany', remote: false } }] };
+  const [sr] = SOURCES.smartrecruiters.parse('acme', data);
+  assert.equal(sr.url, 'https://jobs.smartrecruiters.com/acme/9');
+  assert.equal(sr.location, 'Berlin, Germany');
+  assert.equal(SOURCES.smartrecruiters.next(data), 1);
+  assert.equal(SOURCES.smartrecruiters.next({ ...data, totalFound: 1 }), null);
+  const [rc] = SOURCES.recruitee.parse('acme', { offers: [{ id: 1, title: 'Chef', careers_url: 'https://x.test/c',
+    published_at: '2026-12-01 10:00:00 UTC' }] });
+  assert.equal(rc.posted, '2026-12-01');
+});

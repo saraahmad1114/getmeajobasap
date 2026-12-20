@@ -1,8 +1,10 @@
 .DS_Store
 public/jobs.json
+public/latest.json
 docs/
 public/jobs/
 public/sitemap.xml
 public/robots.txt
 public/privacy.html
 public/ads.txt
+.impeccable/

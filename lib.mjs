@@ -42,6 +42,27 @@ function job(company, id, title, url, location, posted, remote, salary) {
 }
 
 export const SOURCES = {
+  smartrecruiters: {
+    url: (c, offset = 0) => `https://api.smartrecruiters.com/v1/companies/${c}/postings?limit=100&offset=${offset}`,
+    // Offset of the next page, or null on the last one.
+    next: data => data.content.length && data.offset + data.content.length < data.totalFound
+      ? data.offset + data.content.length : null,
+    parse: (c, data) => data.content.map(j =>
+      job(j.company?.name ?? c, `sr-${j.id}`, j.name, `https://jobs.smartrecruiters.com/${c}/${j.id}`,
+        j.location?.fullLocation?.replace(/(, )+/g, ', '), j.releasedDate, j.location?.remote, null)),
+  },
+  workable: {
+    url: c => `https://apply.workable.com/api/v1/widget/accounts/${c}`,
+    parse: (c, data) => data.jobs.map(j =>
+      job(data.name ?? c, `wk-${j.shortcode}`, j.title, j.url,
+        [j.city, j.state, j.country].filter(Boolean).join(', '), j.published_on, j.telecommuting, null)),
+  },
+  recruitee: {
+    url: c => `https://${c}.recruitee.com/api/offers/`,
+    parse: (c, data) => data.offers.map(j =>
+      job(j.company_name ?? c, `rc-${j.id}`, j.title, j.careers_url, j.location, j.published_at?.replace(' UTC', 'Z').replace(' ', 'T'),
+        j.remote, null)),
+  },
   greenhouse: {
     url: c => `https://boards-api.greenhouse.io/v1/boards/${c}/jobs`,
     parse: (c, data) => data.jobs.map(j =>

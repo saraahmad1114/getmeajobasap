@@ -182,7 +182,7 @@ export async function buildPages(jobs, updated, root = new URL('.', import.meta.
   await writeFile(new URL('about/index.html', out), about(site));
   await writeFile(new URL('404.html', out), notFound(site));
   await writeFile(new URL('privacy.html', out), privacy(site));
-  const paths = ['/', '/about/', ...all.map(c => `/jobs/${c.slug}/`), ...firms.map(c => `/companies/${c.slug}/`)];
+  const paths = ['/', '/about/', '/resume-doctor/', ...all.map(c => `/jobs/${c.slug}/`), ...firms.map(c => `/companies/${c.slug}/`)];
   await writeFile(new URL('sitemap.xml', out), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths.map(p => `<url><loc>${esc(site.url + p)}</loc><lastmod>${updated}</lastmod></url>`).join('\n')}

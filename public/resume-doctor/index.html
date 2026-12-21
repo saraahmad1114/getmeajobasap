@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Resume Doctor — free resume checker | getmeajobasap.com</title>
+<meta name="description" content="Free resume analysis, job matching, truth-checked rewrites, and PDF/DOCX export. Runs in your browser — your resume is never uploaded to a server.">
+<link rel="canonical" href="https://getmeajobasap.com/resume-doctor/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../">getmeajobasap.com</a>
+  <nav aria-label="Main"><a href="../">Jobs</a><a href="./" aria-current="page">Resume Doctor</a><a href="../about/">About</a></nav>
+</header>
+<main>
+  <section class="hero rd-hero">
+    <div>
+      <h1>Resume Doctor. <em>Free, honest, private.</em></h1>
+      <p class="lede">Upload your resume, see a transparent diagnostic, match it to a job, approve every rewrite, and export — with a truth checker that flags anything not in your original.</p>
+      <p class="trust"><strong>Private by design.</strong> Everything runs in your browser. Your resume is never uploaded to our server, and saved versions stay in this browser until you delete them. Smart analysis is rule-based and explainable — we never invent your experience, metrics, or skills.</p>
+    </div>
+    <div class="rd-card"><h2>What you get</h2><ul>
+      <li>PDF / DOCX / TXT parsing you can review and edit</li>
+      <li>Diagnostic score with the methodology shown</li>
+      <li>Job-description matching: demonstrated vs. not evidenced</li>
+      <li>Accept / reject / edit every suggested rewrite</li>
+      <li>Truth checker before export</li>
+      <li>Two ATS-friendly templates, PDF + DOCX export</li>
+    </ul></div>
+  </section>
+
+  <ol id="steps" aria-label="Progress"></ol>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <section class="panel" data-step="Upload">
+    <h2>1 · Upload your resume</h2>
+    <label class="drop" id="drop">Drop PDF, DOCX, or TXT here (max 10 MB), or
+      <input type="file" id="file" accept=".pdf,.docx,.txt" aria-label="Upload resume file">
+    </label>
+    <p class="muted">Or paste resume text:</p>
+    <label>Resume text<textarea id="paste" rows="8" placeholder="Paste your resume here…"></textarea></label>
+    <p class="actions"><button class="btn solid" id="parsePaste" type="button">Analyze pasted resume</button>
+    <button class="btn" id="sample" type="button">Try a sample resume</button></p>
+    <p class="error" id="uploadError" role="alert"></p>
+  </section>
+
+  <section class="panel" data-step="Review" hidden>
+    <h2>2 · Review what we extracted</h2>
+    <p class="muted">Fix anything wrong before proceeding. This becomes your source of truth.</p>
+    <div class="grid">
+      <label>Full name<input id="f-name"></label>
+      <label>Email<input id="f-email" type="email"></label>
+      <label>Phone<input id="f-phone"></label>
+      <label>Links (one per line)<textarea id="f-links" rows="2"></textarea></label>
+    </div>
+    <label>Professional summary<textarea id="f-summary" rows="4"></textarea></label>
+    <label>Skills (comma separated)<textarea id="f-skills" rows="3"></textarea></label>
+    <label>Experience — heading line, then bullets starting with •
+      <textarea id="f-experience" rows="12"></textarea></label>
+    <div class="grid">
+      <label>Education (one per line)<textarea id="f-education" rows="3"></textarea></label>
+      <label>Certifications (one per line)<textarea id="f-certifications" rows="3"></textarea></label>
+      <label>Projects (one per line)<textarea id="f-projects" rows="3"></textarea></label>
+    </div>
+    <p class="actions"><button class="btn solid" data-go="Analysis" type="button">Run analysis →</button></p>
+  </section>
+
+  <section class="panel" data-step="Analysis" hidden>
+    <h2>3 · Resume analysis</h2>
+    <div id="analysisOut"><p class="muted">Upload a resume first.</p></div>
+    <p class="actions"><button class="btn solid" data-go="Match" type="button">Match to a job →</button></p>
+  </section>
+
+  <section class="panel" data-step="Match" hidden>
+    <h2>4 · Match a job description</h2>
+    <label>Target job description<textarea id="jd" rows="10" placeholder="Paste the full job description…"></textarea></label>
+    <p class="actions"><button class="btn solid" id="matchBtn" type="button">Check compatibility</button></p>
+    <div id="matchOut"></div>
+    <p class="actions"><button class="btn" data-go="Improve" type="button">Improve resume →</button></p>
+  </section>
+
+  <section class="panel" data-step="Improve" hidden>
+    <h2>5 · Improve — you approve every change</h2>
+    <p class="muted">Suggestions never invent numbers or skills. Metric prompts like [add a real metric…] are for you to fill with facts only you know.</p>
+    <div id="suggestions"><p class="muted">Upload a resume first.</p></div>
+    <p class="actions"><button class="btn solid" data-go="Verify" type="button">Verify truth →</button></p>
+  </section>
+
+  <section class="panel" data-step="Verify" hidden>
+    <h2>6 · Truth checker</h2>
+    <label>Facts you confirm are true (optional — e.g. a real metric or skill missing from your original)
+      <textarea id="confirmed" rows="3" placeholder="e.g. Led a team of 4; certified in …"></textarea></label>
+    <p class="actions"><button class="btn solid" id="verifyBtn" type="button">Run truth check</button></p>
+    <div id="verifyOut"></div>
+    <label class="check"><input type="checkbox" id="ack"> I reviewed the flags above and confirm my final resume is truthful.</label>
+    <p class="actions"><button class="btn" data-go="Export" type="button">Export →</button></p>
+  </section>
+
+  <section class="panel" data-step="Export" hidden>
+    <h2>7 · Preview &amp; export</h2>
+    <div class="actions" role="group" aria-label="Template">
+      <button class="btn" data-template="classic" aria-pressed="true" type="button">Classic template</button>
+      <button class="btn" data-template="modern" aria-pressed="false" type="button">Modern template</button>
+    </div>
+    <article id="preview" class="preview classic" aria-label="Resume preview"></article>
+    <p class="actions">
+      <button class="btn solid" id="pdfBtn" type="button">Download PDF (print)</button>
+      <button class="btn" id="docxBtn" type="button">Download DOCX</button>
+      <button class="btn" id="saveBtn" type="button">Save version</button>
+    </p>
+    <p class="error" id="exportError" role="alert"></p>
+    <h3>Saved versions (this browser only)</h3>
+    <ul id="versions" class="results"></ul>
+    <p class="actions"><button class="btn danger" id="deleteAll" type="button">Delete all my Resume Doctor data</button></p>
+  </section>
+</main>
+<footer><p>Resume Doctor is a free diagnostic tool, not an ATS and not a guarantee of interviews. Keep every claim truthful. <a href="../">Browse free jobs</a> · <a href="../privacy.html">Privacy</a></p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

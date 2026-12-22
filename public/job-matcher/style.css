@@ -1,0 +1,12 @@
+.jm-hero{padding:2.5rem 0}.jm-card,.panel{background:var(--glass);border:1px solid var(--line);border-radius:.45rem;padding:1.1rem}
+.panel{margin:0 0 1rem}.panel h2{margin:0 0 .75rem}
+.drop{display:block;border:1px dashed var(--line);border-radius:.45rem;padding:1.2rem;text-align:center;cursor:pointer;margin-bottom:.75rem}
+textarea{width:100%;font:1rem system-ui,sans-serif;padding:.55rem .75rem;color:var(--ink);background:#111934;border:1px solid var(--line);border-radius:.35rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.75rem;margin:.75rem 0}
+.muted{color:var(--soft);font-size:.9rem}.error{color:#ff9d9d;min-height:1.2em}
+.danger{border-color:#ff9d9d;color:#ff9d9d}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}.chip{font:.72rem var(--mono);border:1px solid var(--line);border-radius:2rem;padding:.25rem .6rem}
+.score{font:700 1.4rem var(--mono);color:var(--accent);white-space:nowrap}
+.score small{display:block;font:.65rem var(--mono);color:var(--soft);font-weight:400}
+.match details{margin-top:.4rem}.match summary{cursor:pointer;font:.78rem var(--mono);color:var(--accent)}
+.match ul{margin:.3rem 0 .3rem 1.1rem;padding:0;color:var(--soft);font-size:.88rem}

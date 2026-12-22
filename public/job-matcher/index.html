@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASAP AI Job Matcher — free resume-to-job matching | getmeajobasap.com</title>
+<meta name="description" content="Upload your resume and get estimated match scores against real current listings, with explanations and direct Apply links. Free, private — your resume never leaves your browser.">
+<link rel="canonical" href="https://getmeajobasap.com/job-matcher/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stop Searching. Start Getting Hired. | getmeajobasap.com">
+<meta property="og:description" content="Let AI find jobs that match you. Free, private, apply direct to employers.">
+<meta property="og:url" content="https://getmeajobasap.com/job-matcher/">
+<meta property="og:image" content="https://getmeajobasap.com/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../">getmeajobasap.com</a>
+  <nav aria-label="Main"><a href="../">Jobs</a><a href="./" aria-current="page">AI Job Matcher</a><a href="../resume-doctor/">Resume Doctor</a><a href="../about/">About</a></nav>
+</header>
+<main>
+  <section class="hero jm-hero">
+    <div>
+      <h1>Stop Searching. <em>Start Getting Hired.</em></h1>
+      <p class="lede">Let AI Find Jobs That Match You. Upload your resume, discover matching opportunities, apply directly to employers.</p>
+      <p class="trust"><strong>Private by design.</strong> Your resume is analyzed 100% in your browser and is never uploaded to a server. Nothing is saved unless you check the save box below, and you can delete saved data anytime. Scores are transparent estimates — not a guarantee of being hired, not an ATS score, and never used to reject you. You decide which jobs to pursue.</p>
+    </div>
+    <div class="jm-card"><h2>How it works</h2><ol>
+      <li>Upload a PDF/DOCX resume or paste the text</li>
+      <li>We extract skills, titles, years, and education</li>
+      <li>We compare you with real current listings on this site</li>
+      <li>Each match shows an estimated score and why</li>
+      <li>Apply Now goes to the employer's official page</li>
+    </ol></div>
+  </section>
+
+  <section class="panel">
+    <h2>1 · Your resume</h2>
+    <label class="drop" id="drop">Drop PDF, DOCX, or TXT here (max 10 MB), or
+      <input type="file" id="file" accept=".pdf,.docx,.txt" aria-label="Upload resume file">
+    </label>
+    <p class="muted">Or paste resume text:</p>
+    <label>Resume text<textarea id="paste" rows="7" placeholder="Paste your resume here…"></textarea></label>
+    <div class="grid">
+      <label class="check"><input type="checkbox" id="remoteOnly"> Remote only</label>
+      <label>Preferred location<input id="location" placeholder="e.g. Atlanta, Georgia, United States"></label>
+      <label>Minimum pay (USD/year)<input id="minSalary" type="number" min="0" step="5000" placeholder="e.g. 100000"></label>
+      <label class="check"><input type="checkbox" id="saveConsent"> Save my extracted profile in this browser (not the resume file)</label>
+    </div>
+    <p class="actions">
+      <button class="btn solid" id="matchBtn" type="button">Find my matches</button>
+      <button class="btn" id="sample" type="button">Try a sample resume</button>
+      <button class="btn danger" id="deleteData" type="button">Delete my data</button>
+    </p>
+    <p class="error" id="error" role="alert"></p>
+    <p class="muted" id="pool" aria-live="polite"></p>
+  </section>
+
+  <section class="panel" id="profilePanel" hidden>
+    <h2>2 · What we extracted</h2>
+    <div id="profileOut"></div>
+  </section>
+
+  <section class="panel" id="resultsPanel" hidden>
+    <h2>3 · Your matches</h2>
+    <p class="muted">Estimated compatibility from listing title, category, location, date, and pay (employer feeds here don't include full descriptions). 90–100 Excellent · 75–89 Good · below 75 Potential. Review every listing yourself — a low score is not a rejection.</p>
+    <div class="grid">
+      <label>Show
+        <select id="minScore"><option value="0">All matches</option><option value="75">Good + Excellent (75+)</option><option value="90">Excellent only (90+)</option></select>
+      </label>
+      <label>Sort by
+        <select id="sortBy"><option value="score">Match score</option><option value="date">Newest first</option><option value="salary">Pay (highest listed)</option></select>
+      </label>
+    </div>
+    <p class="muted" id="count" aria-live="polite"></p>
+    <ul id="results" class="results"></ul>
+  </section>
+</main>
+<footer><p>ASAP AI Job Matcher is free. Scores are estimates to help you prioritize — always confirm details on the employer's official listing. <a href="../">Browse free jobs</a> · <a href="../resume-doctor/">Resume Doctor</a> · <a href="../privacy.html">Privacy</a></p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
